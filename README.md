@@ -50,9 +50,34 @@ frequency analysis) we can reuse on our own fine-tunes.
 ```
 paper/sam3_hftr_2612.33088.pdf   # the paper (1.7 MB)
 notes/paper-notes.md             # working notes (diagnosis, method, questions)
+notebooks/hftr_from_paper.ipynb  # literate reimplementation, executed end-to-end (§0–§10)
+experiments/sam3_hftr.py         # reusable module: SAM3HFTR + hftr_enhance() one-call helper
 experiments/                     # our test scripts + results (test plan inside)
 vendor/SAM3-HFTR/                # official repo submodule (currently README-only)
 ```
+
+## Reimplementation from the paper (no official code)
+
+Since the authors haven't published code, the method was reimplemented from the paper text
+alone and **verified section-by-section against the real locally-cached SAM3 checkpoint**:
+
+- `notebooks/hftr_from_paper.ipynb` — literate programming style: every section states *why*
+  and *what is checked* before the code, and the committed notebook contains the actual
+  execution outputs. Key verified results: Haar DWT round-trip 4.8e-07; semantic gate
+  fg 0.98 / bg 0.04; zero-init adapters are **bit-identical** to vanilla SimpleFPN
+  (diff [0, 0, 0, 0]); external path touches only P0/P1; internal path changes all levels;
+  gradients flow to image/S0/S4. Module size at SAM3 dims: 22.58M params.
+- `experiments/sam3_hftr.py` — the same verified components consolidated into one importable
+  module (`SAM3HFTR`, `hftr_enhance(image, s0, s4, neck_convs, modules)`); runtime-tested
+  (zero-init identity, path isolation, grad flow, bf16 forward).
+
+Environment notes that shaped the notebook (all documented inside it): SAM3's ViT trunk is
+RoPE-locked to 1008×1008 (72×72 token grid); bf16 is required to fit the trunk on this
+shared-memory box; the checkpoint is memory-mapped and the model built on CPU to keep the
+load peak ~8 GB; the semantic gate returns in the input dtype so bf16 convs never see fp32.
+
+What is **not** reproduced: the paper's benchmark numbers (Table 1) — that needs training
+(60 epochs, their data) which is out of scope while the official code is a stub.
 
 ## Quickstart — test it
 
@@ -70,7 +95,9 @@ cd vendor/SAM3-HFTR && git fetch && git log --oneline -5   # check for new commi
 ## Status
 
 - [x] Repo created (local + GitHub), paper PDF vendored, code repo pinned (stub)
-- [ ] Read paper, fill `notes/paper-notes.md`
+- [x] Read paper, fill `notes/paper-notes.md`
+- [x] Reimplement the method from the paper text as an executed literate notebook (§0–§10)
+- [x] Consolidate verified components into `experiments/sam3_hftr.py` (runtime-tested)
 - [ ] Track A: reproduce the bottleneck analysis with stock SAM3 (GPU needed)
 - [ ] Watch `hby123123/SAM3-HFTR` for code release; run Track B when available
 - [ ] Assess transfer to X-ray defect boundaries
