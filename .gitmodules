@@ -1,0 +1,3 @@
+[submodule "vendor/SAM3-HFTR"]
+	path = vendor/SAM3-HFTR
+	url = https://github.com/hby123123/SAM3-HFTR.git

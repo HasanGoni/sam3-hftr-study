@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Experiment artifacts (keep code + reports, ignore heavy outputs)
+experiments/results/**/
+!experiments/results/**/REPORT.md
+*.pth
+*.ckpt
+*.pt
+*.safetensors
+
+# Datasets / weights — reference by path, never commit
+data/
+weights/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
