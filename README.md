@@ -5,6 +5,13 @@ Understanding + testing repo for:
 **Breaking the High-Frequency Transmission Bottleneck of SAM3 for Complex Scene Segmentation**
 Boyang Hou, Yubin Gu, Wenting Luo, Yijuan Ye, Yuan Meng, Jiayi Ji, Xiaoshuai Sun —
 arXiv [2612.33088](https://arxiv.org/abs/2612.33088), submitted 20 Dec 2026. **Accepted to AAAI-27** (9 pages, 4 figures).
+
+![SAM3 standard pipeline vs SAM3-HFTR](docs/sam3-hftr-flow.svg)
+
+*Process flow: top = standard SAM3 (SimpleFPN projects only S4 → boundary HF cues lost);
+bottom = this paper (internal DWT path into S4 + external image-prior path into P0/P1,
+both gated by a shared semantic gate). Editable source: [docs/sam3-hftr-flow.excalidraw](docs/sam3-hftr-flow.excalidraw)
+(drag onto [excalidraw.com](https://excalidraw.com)).*
 Official code: https://github.com/hby123123/SAM3-HFTR — ⚠️ **README-only stub as of 2026-12-24**
 (single "initial commit" 2026-12-07, no implementation). Vendored as a pinned submodule under
 `vendor/SAM3-HFTR` so we can detect when code actually lands.
