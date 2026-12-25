@@ -70,6 +70,10 @@ alone and **verified section-by-section against the real locally-cached SAM3 che
 - `experiments/sam3_hftr.py` — the same verified components consolidated into one importable
   module (`SAM3HFTR`, `hftr_enhance(image, s0, s4, neck_convs, modules)`); runtime-tested
   (zero-init identity, path isolation, grad flow, bf16 forward).
+- Visual comparison (§9b of the notebook): the paper's Fig. 3/4 (cropped into `docs/`) next to
+  our own renders on a natural photo and one X-ray chip from our defect dataset — image priors,
+  semantic-gate maps, deep taps S0/S4, vanilla-vs-HFTR pyramids with |diff|, and decoder masks
+  with vanilla vs HFTR-injected features (prompt "person", untrained adapters).
 
 Environment notes that shaped the notebook (all documented inside it): SAM3's ViT trunk is
 RoPE-locked to 1008×1008 (72×72 token grid); bf16 is required to fit the trunk on this
@@ -98,6 +102,9 @@ cd vendor/SAM3-HFTR && git fetch && git log --oneline -5   # check for new commi
 - [x] Read paper, fill `notes/paper-notes.md`
 - [x] Reimplement the method from the paper text as an executed literate notebook (§0–§10)
 - [x] Consolidate verified components into `experiments/sam3_hftr.py` (runtime-tested)
+- [x] Fig-3 image sanity check (`notebooks/hftr_paper_images.ipynb`): ran on the authors' own
+      Figure-3 images — zero-init identity + tap fidelity both PASS (exact); vanilla SAM3 finds
+      1/6 camo objects vs the paper's trained 6/6 (the gap HFTR closes). See reproduction log.
 - [ ] Track A: reproduce the bottleneck analysis with stock SAM3 (GPU needed)
 - [ ] Watch `hby123123/SAM3-HFTR` for code release; run Track B when available
 - [ ] Assess transfer to X-ray defect boundaries
