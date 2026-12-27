@@ -79,9 +79,11 @@ alone and **verified section-by-section against the real locally-cached SAM3 che
   module (`SAM3HFTR`, `hftr_enhance(image, s0, s4, neck_convs, modules)`); runtime-tested
   (zero-init identity, path isolation, grad flow, bf16 forward).
 - Visual comparison (§9b of the notebook): the paper's Fig. 3/4 (cropped into `docs/`) next to
-  our own renders on a natural photo and one X-ray chip from our defect dataset — image priors,
-  semantic-gate maps, deep taps S0/S4, vanilla-vs-HFTR pyramids with |diff|, and decoder masks
-  with vanilla vs HFTR-injected features (prompt "person", untrained adapters).
+  our own renders on a natural photo (COCO val2017) — image priors, semantic-gate maps, deep
+  taps S0/S4, vanilla-vs-HFTR pyramids with |diff|, and decoder masks with vanilla vs
+  HFTR-injected features (prompt "person", untrained adapters). An earlier revision also
+  rendered an industrial X-ray chip; those renders and the dataset path were removed on
+  2026-12-27 (company-data policy — see AGENTS.md).
 
 Environment notes that shaped the notebook (all documented inside it): SAM3's ViT trunk is
 RoPE-locked to 1008×1008 (72×72 token grid); bf16 is required to fit the trunk on this

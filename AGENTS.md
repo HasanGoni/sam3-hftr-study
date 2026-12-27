@@ -71,6 +71,18 @@ Start with `README.md` (paper summary + status checklist) and `notes/paper-notes
   pyramid levels. Tap fidelity was verified bit-exact against the neck's real conv outputs.
 - Forward hooks must return `None` — PyTorch replaces the module output with the hook's return.
 
+## Company-data policy (X-ray / defect datasets)
+
+- **Never commit or push company X-ray/defect imagery, dataset paths, or dataset filenames**
+  (`sam3_data/...`, `10cat_...`, `*Missing Lead*`, chip/part IDs). They are company property.
+- Local-only copies of anything derived from them (e.g. executed notebook variants with X-ray
+  renders) go under `data/private_local_only/` — gitignored, never added.
+- The public notebook `notebooks/hftr_from_paper.ipynb` shows §9b visuals on the COCO cat photo
+  only. On 2026-12-27 the X-ray renders + dataset path were scrubbed from the working tree AND
+  from git history (filter-branch rewrite + force push) after the repo went public.
+- Before making any repo public or pushing: `git grep -IinE "(sam3_data|10cat|panda_matrix|
+  Missing Lead|xray)"` over tracked files and scan notebook outputs for embedded base64 images.
+
 ## Current state / next steps
 
 - Done: paper notes, literate reimplementation, consolidated module, Fig-3 sanity check.
