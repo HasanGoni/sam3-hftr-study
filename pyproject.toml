@@ -1,0 +1,11 @@
+[project]
+name = "sam3-hftr-study"
+version = "0.1.0"
+description = "Study + literate reimplementation of SAM3-HFTR (arXiv 2612.33088): HF transmission bottleneck diagnosis and dual-path restoration verified against real SAM3"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastcore>=2.3.36",
+    "ipykernel>=7.4.0",
+    "nbdev>=3.3.38",
+]

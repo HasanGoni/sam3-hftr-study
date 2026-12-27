@@ -49,12 +49,20 @@ frequency analysis) we can reuse on our own fine-tunes.
 
 ```
 paper/sam3_hftr_2612.33088.pdf   # the paper (1.7 MB)
-notes/paper-notes.md             # working notes (diagnosis, method, questions)
+notes/paper-notes.md             # working notes (diagnosis, method, reproduction log)
 notebooks/hftr_from_paper.ipynb  # literate reimplementation, executed end-to-end (§0–§10)
+notebooks/hftr_paper_images.ipynb# Fig-3 sanity check on the authors' own images (executed)
 experiments/sam3_hftr.py         # reusable module: SAM3HFTR + hftr_enhance() one-call helper
 experiments/                     # our test scripts + results (test plan inside)
 vendor/SAM3-HFTR/                # official repo submodule (currently README-only)
+AGENTS.md                        # agent onboarding: runtime env, paths, pitfalls, data regen
+GLOSSARY.md                      # domain vocabulary (SAM3-HFTR terms + repo process terms)
+data/paper_images/fig3/          # gitignored: Fig-3 tiles extracted from the PDF (recipe in AGENTS.md)
 ```
+
+> **For agents/sessions:** read `AGENTS.md` first. The notebooks run in the *sam3_fine_tune* venv
+> (not this repo's `.venv`), depend on gitignored `data/`, and encode several hard-won environment
+> workarounds (mmap checkpoint load, bf16-on-CPU, RoPE 1008×1008 lock, hook quirks) — all documented there.
 
 ## Reimplementation from the paper (no official code)
 
